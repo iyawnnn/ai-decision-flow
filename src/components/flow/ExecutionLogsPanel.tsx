@@ -1,0 +1,6 @@
+"use client";
+import type { ExecutionLog, RunState } from "@/src/lib/flow-types";
+import { Card } from "@/src/components/ui/card";
+export function ExecutionLogsPanel({ run }: { run?: RunState }) {
+  return <section className="h-52 shrink-0 overflow-auto border-t bg-slate-50 p-3"><div className="mb-2 flex items-center justify-between"><h2 className="font-semibold">Execution logs</h2><span className="text-xs uppercase text-slate-500">{run?.status || "idle"}</span></div>{run?.error && <p className="mb-2 text-sm text-red-600">{run.error}</p>}{!run?.logs.length ? <p className="text-sm text-slate-500">Run a workflow to see its decisions here.</p> : <div className="grid gap-2">{run.logs.map((log: ExecutionLog, index) => <Card key={`${log.nodeId}-${index}`} className="flex items-center gap-3 p-2 text-sm"><span className="font-mono text-xs text-slate-500">{new Date(log.timestamp).toLocaleTimeString()}</span><strong>{log.nodeId}</strong><span className={log.aiResult === "YES" ? "text-green-600" : log.aiResult === "NO" ? "text-red-600" : "text-slate-500"}>{log.aiResult || log.status.toUpperCase()}</span><span className="truncate text-slate-500">{log.nextNodeId ? `→ ${log.nextNodeId}` : log.error || "Workflow ended"}</span></Card>)}</div>}</section>;
+}
