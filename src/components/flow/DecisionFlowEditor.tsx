@@ -11,7 +11,7 @@ import type { Branch, DecisionEdge, DecisionNode as FlowNode, RunState } from "@
 
 const STORAGE_KEY = "ai-decision-flow-workflow";
 const nodeTypes = { decisionNode: DecisionNode };
-const initial = createNode(0);
+const initial: FlowNode = { id: "start-node", type: "decisionNode", position: { x: 100, y: 100 }, data: { label: "Decision 1", prompt: "Should this continue?", status: "idle" } };
 
 export function DecisionFlowEditor() {
   const [nodes, setNodes, onNodesChange] = useNodesState<FlowNode>([initial]);
